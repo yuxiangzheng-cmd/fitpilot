@@ -62,7 +62,7 @@ Requirements: Node 18+, a modern browser (Chrome or Edge recommended) and a webc
 
 ## Deployment
 
-The site is deployed automatically to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+The site is served from the `gh-pages` branch, which holds the contents of `dist/` built with `base: /fitpilot/`. `.github/workflows/deploy.yml` is prepared to build and deploy automatically on every push to `main` once the repository's Pages source is switched from the `gh-pages` branch to "GitHub Actions".
 
 ## Known limitations
 
