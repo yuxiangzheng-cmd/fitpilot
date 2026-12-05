@@ -1,0 +1,305 @@
+export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+export const ALLERGENS = ['Dairy', 'Gluten', 'Egg', 'Peanut', 'Tree nuts', 'Soy', 'Fish', 'Shellfish', 'Sesame']
+
+const ALLERGY_KEYS = {
+  Dairy: 'dairy', Gluten: 'gluten', Egg: 'egg', Peanut: 'peanut',
+  'Tree nuts': 'tree nut', Soy: 'soy', Fish: 'fish', Shellfish: 'shellfish', Sesame: 'sesame',
+}
+export const allergyKey = (a) => ALLERGY_KEYS[a] || a.toLowerCase()
+
+export const EXERCISES = [
+  {
+    id: 'squat', name: 'Bodyweight Squat', muscle: 'Quads · Glutes · Core', region: 'lower',
+    equipment: ['bodyweight'], track: 'squat', anim: 'squat', reps: 12, avoid: ['knee'], intensity: 'moderate',
+    instructions: [
+      'Stand with feet about hip-width apart, toes pointing slightly out.',
+      'Brace your core, then sit back and down as if reaching for a chair.',
+      'Drive through your whole foot to stand back up, keeping your chest lifted.',
+    ],
+    cues: ['Sit back, keep your chest up', 'Push through the floor to stand', 'Knees track over your toes'],
+  },
+  {
+    id: 'goblet', name: 'Goblet Squat', muscle: 'Quads · Glutes · Core', region: 'lower',
+    equipment: ['dumbbells'], track: 'squat', anim: 'squat', reps: 10, avoid: ['knee'], intensity: 'moderate',
+    instructions: [
+      'Hold one dumbbell vertically against your chest with both hands.',
+      'Lower into a squat with control, keeping your torso upright.',
+      'Drive through your feet to stand tall and squeeze your glutes at the top.',
+    ],
+    cues: ['Keep the weight close to your chest', 'Elbows inside your knees at the bottom', 'Stand tall at the top'],
+  },
+  {
+    id: 'lunge', name: 'Reverse Lunge', muscle: 'Quads · Glutes · Balance', region: 'lower',
+    equipment: ['bodyweight'], track: null, anim: 'lunge', reps: 10, perSide: true, avoid: ['knee'], intensity: 'moderate',
+    instructions: [
+      'Stand tall and take a controlled step backwards onto the ball of your foot.',
+      'Lower your back knee toward the floor until both knees are bent near 90 degrees.',
+      'Push through your front heel to return to standing. Swap sides each rep.',
+    ],
+    cues: ['Keep your torso upright', 'Front knee tracks over your toes', 'Push through the front heel'],
+  },
+  {
+    id: 'hinge', name: 'Hip Hinge', muscle: 'Hamstrings · Glutes · Lower back', region: 'lower',
+    equipment: ['bodyweight'], track: null, anim: 'hinge', reps: 10, intensity: 'low',
+    instructions: [
+      'Stand with a soft bend in your knees and hands on your hips.',
+      'Push your hips straight back, letting your torso hinge forward with a flat back.',
+      'Stop when you feel a stretch in your hamstrings, then drive your hips forward to stand.',
+    ],
+    cues: ['Hips back, not down', 'Keep a long flat spine', 'Squeeze glutes to stand'],
+  },
+  {
+    id: 'rdl', name: 'Dumbbell Romanian Deadlift', muscle: 'Hamstrings · Glutes · Back', region: 'lower',
+    equipment: ['dumbbells'], track: null, anim: 'hinge', reps: 10, avoid: ['back'], intensity: 'high',
+    instructions: [
+      'Hold a dumbbell in each hand in front of your thighs, feet hip-width apart.',
+      'Push your hips back and slide the weights down your legs with a flat back.',
+      'When your hamstrings limit the range, drive your hips forward to stand tall.',
+    ],
+    cues: ['Dumbbells stay close to your legs', 'Flat back throughout', 'Hips drive the movement'],
+  },
+  {
+    id: 'bridge', name: 'Glute Bridge', muscle: 'Glutes · Hamstrings · Core', region: 'lower',
+    equipment: ['bodyweight'], track: null, anim: 'bridge', reps: 12, intensity: 'low',
+    instructions: [
+      'Lie on your back with knees bent and feet flat, hip-width apart.',
+      'Brace your core and lift your hips until your body forms a straight line from shoulders to knees.',
+      'Lower with control and repeat without arching your lower back.',
+    ],
+    cues: ['Push through your heels', 'Squeeze at the top', 'Do not over-arch your back'],
+  },
+  {
+    id: 'curl', name: 'Bicep Curl', muscle: 'Biceps · Forearms', region: 'upper',
+    equipment: ['dumbbells', 'bands'], track: 'curl', anim: 'curl', reps: 12, avoid: ['elbow'], intensity: 'low',
+    instructions: [
+      'Stand tall with a dumbbell in each hand, palms facing forward, elbows tucked at your sides.',
+      'Curl the weights up without swinging your torso or moving your upper arms.',
+      'Lower slowly until your arms are almost straight, keeping tension in the biceps.',
+    ],
+    cues: ['Keep elbows pinned to your sides', 'No swinging — stay tall', 'Lower with control'],
+  },
+  {
+    id: 'press', name: 'Dumbbell Shoulder Press', muscle: 'Shoulders · Triceps', region: 'upper',
+    equipment: ['dumbbells'], track: null, anim: 'press', reps: 10, avoid: ['shoulder'], intensity: 'high',
+    instructions: [
+      'Hold dumbbells at shoulder height with elbows bent, palms facing forward.',
+      'Press the weights overhead until your arms are extended, without shrugging.',
+      'Lower back to shoulder height with control.',
+    ],
+    cues: ['Brace your core — do not lean back', 'Press up and slightly in', 'Control the descent'],
+  },
+  {
+    id: 'pushup', name: 'Incline Push-Up', muscle: 'Chest · Triceps · Shoulders', region: 'upper',
+    equipment: ['bodyweight'], track: null, anim: 'pushup', reps: 10, avoid: ['shoulder', 'wrist'], intensity: 'moderate',
+    instructions: [
+      'Place your hands on a sturdy bench, step or wall, slightly wider than your shoulders.',
+      'Lower your chest toward the surface with a straight line from head to heels.',
+      'Push back up until your arms are extended.',
+    ],
+    cues: ['Body in one straight line', 'Elbows about 45 degrees from your torso', 'Higher surface = easier'],
+  },
+  {
+    id: 'row', name: 'Bent-Over Dumbbell Row', muscle: 'Back · Biceps', region: 'upper',
+    equipment: ['dumbbells'], track: null, anim: 'row', reps: 10, avoid: ['back'], intensity: 'moderate',
+    instructions: [
+      'Hinge at your hips with a flat back, a dumbbell in each hand hanging below your shoulders.',
+      'Row the weights toward your hips, squeezing your shoulder blades together.',
+      'Lower with control and repeat without twisting your torso.',
+    ],
+    cues: ['Flat back, neck neutral', 'Pull toward your hips', 'Squeeze shoulder blades'],
+  },
+  {
+    id: 'bandrow', name: 'Seated Band Row', muscle: 'Back · Biceps', region: 'upper',
+    equipment: ['bands'], track: null, anim: 'row', reps: 12, intensity: 'low',
+    instructions: [
+      'Sit on the floor with your legs extended and a band looped around your feet.',
+      'Pull the band toward your lower ribs, sitting tall and squeezing your shoulder blades.',
+      'Return slowly with control.',
+    ],
+    cues: ['Sit tall', 'Pull to your lower ribs', 'Control the return'],
+  },
+  {
+    id: 'plank', name: 'Front Plank', muscle: 'Core · Shoulders', region: 'core',
+    equipment: ['bodyweight'], track: null, anim: 'plank', reps: '30–45 sec', isHold: true, intensity: 'low',
+    instructions: [
+      'Rest on your forearms and toes with elbows under your shoulders.',
+      'Create a straight line from head to heels and brace your core.',
+      'Breathe steadily and stop when you cannot keep good alignment.',
+    ],
+    cues: ['Tuck your pelvis slightly', 'Do not let your hips sag', 'Breathe'],
+  },
+  {
+    id: 'march', name: 'Standing March', muscle: 'Core · Hip flexors · Balance', region: 'core',
+    equipment: ['bodyweight'], track: null, anim: 'march', reps: 10, perSide: true, intensity: 'low',
+    instructions: [
+      'Stand tall with your feet hip-width apart.',
+      'Lift one knee to hip height, pause, then lower it with control.',
+      'Alternate legs, keeping your torso still.',
+    ],
+    cues: ['Stay tall', 'Slow and controlled', 'Light touch nearby for balance if needed'],
+  },
+  {
+    id: 'reach', name: 'Standing Overhead Reach', muscle: 'Shoulders · Spine mobility', region: 'mobility',
+    equipment: ['bodyweight'], track: null, anim: 'press', reps: 8, intensity: 'low',
+    instructions: [
+      'Stand tall with your arms at your sides.',
+      'Inhale as you reach both arms overhead, lengthening through your sides.',
+      'Exhale as you lower your arms slowly.',
+    ],
+    cues: ['Reach, do not shrug', 'Breathe with the movement', 'Stay relaxed'],
+  },
+]
+
+export const LIMITATION_AREAS = ['knee', 'shoulder', 'back', 'wrist', 'elbow']
+
+export const MEALS = [
+  {
+    id: 'oatmeal', type: 'breakfast', name: 'Berry Oatmeal Bowl', image: '/meals/berry-oatmeal-bowl.png',
+    diet: 'vegetarian', allergens: ['dairy'], budget: 'low',
+    ingredients: [{ item: 'Rolled oats', qty: '60 g' }, { item: 'Milk', qty: '200 ml' }, { item: 'Mixed berries', qty: '100 g' }, { item: 'Chia seeds', qty: '1 tbsp' }, { item: 'Honey', qty: '1 tsp' }],
+    instructions: ['Simmer oats in milk over medium heat for 5 minutes, stirring.', 'Pour into a bowl and top with berries, chia seeds and a drizzle of honey.'],
+    nutrition: 'Oats provide slow-release carbohydrate for morning energy, milk adds protein and calcium, and berries bring fibre and vitamin C.',
+    substitutions: [{ instead: 'Milk', use: 'Oat or soy milk' }, { instead: 'Honey', use: 'Maple syrup' }],
+    budgetTip: 'Frozen berries cost less than fresh and work just as well.',
+  },
+  {
+    id: 'scramble', type: 'breakfast', name: 'Veggie Scramble Toast', image: '/meals/veggie-egg-scramble-toast.png',
+    diet: 'vegetarian', allergens: ['egg', 'gluten', 'dairy'], budget: 'low',
+    ingredients: [{ item: 'Eggs', qty: '3' }, { item: 'Whole-grain bread', qty: '2 slices' }, { item: 'Baby spinach', qty: '60 g' }, { item: 'Cherry tomatoes', qty: '6' }, { item: 'Butter', qty: '1 tsp' }],
+    instructions: ['Wilt spinach and halved tomatoes in butter for 2 minutes.', 'Add whisked eggs and stir gently over low heat until just set.', 'Serve on toasted bread.'],
+    nutrition: 'Eggs deliver complete protein, whole-grain bread adds fibre-rich carbohydrate, and the vegetables contribute vitamins and minerals.',
+    substitutions: [{ instead: 'Butter', use: 'Olive oil' }, { instead: 'Whole-grain bread', use: 'Gluten-free bread', note: 'if gluten is a concern' }],
+    budgetTip: 'Regular eggs and seasonal tomatoes keep this inexpensive.',
+  },
+  {
+    id: 'overnight', type: 'breakfast', name: 'Peanut Butter Overnight Oats', image: '/meals/peanut-butter-overnight-oats.png',
+    diet: 'vegetarian', allergens: ['peanut'], budget: 'low',
+    ingredients: [{ item: 'Rolled oats', qty: '60 g' }, { item: 'Oat milk', qty: '150 ml' }, { item: 'Peanut butter', qty: '1 tbsp' }, { item: 'Banana', qty: '1' }, { item: 'Chia seeds', qty: '1 tsp' }],
+    instructions: ['Mix oats, chia seeds and oat milk in a jar and refrigerate overnight.', 'In the morning, top with sliced banana and peanut butter.'],
+    nutrition: 'A make-ahead breakfast combining carbohydrate, plant protein and healthy fats to keep you satisfied through the morning.',
+    substitutions: [{ instead: 'Peanut butter', use: 'Sunflower seed butter' }, { instead: 'Oat milk', use: 'Any milk you prefer' }],
+    budgetTip: 'Store-brand oats and peanut butter are the cheapest protein sources in most kitchens.',
+  },
+  {
+    id: 'chickenbowl', type: 'lunch', name: 'Grilled Chicken Rice Bowl', image: '/meals/chicken-rice-bowl.png',
+    diet: 'omnivore', allergens: ['sesame', 'soy'], budget: 'medium',
+    ingredients: [{ item: 'Chicken breast', qty: '150 g' }, { item: 'Brown rice', qty: '75 g dry' }, { item: 'Broccoli', qty: '100 g' }, { item: 'Edamame beans', qty: '60 g' }, { item: 'Soy sauce', qty: '1 tbsp' }, { item: 'Sesame seeds', qty: '1 tsp' }],
+    instructions: ['Cook rice according to packet instructions.', 'Grill or pan-cook seasoned chicken for 6–7 minutes per side, then slice.', 'Steam broccoli and edamame for 4 minutes. Assemble and drizzle with soy sauce and sesame seeds.'],
+    nutrition: 'Lean protein for muscle repair, whole-grain carbohydrate to refuel after training, and fibre-rich vegetables for micronutrients.',
+    substitutions: [{ instead: 'Chicken breast', use: 'Tofu or chickpeas', note: 'for a plant-based version' }, { instead: 'Soy sauce', use: 'Coconut aminos' }],
+    budgetTip: 'Buy chicken in bulk and freeze individual portions.',
+  },
+  {
+    id: 'quinoa', type: 'lunch', name: 'Chickpea Quinoa Salad', image: '/meals/chickpea-quinoa-salad.png',
+    diet: 'vegetarian', allergens: ['dairy'], budget: 'medium',
+    ingredients: [{ item: 'Quinoa', qty: '70 g dry' }, { item: 'Chickpeas', qty: '1 can' }, { item: 'Cucumber', qty: '1' }, { item: 'Cherry tomatoes', qty: '10' }, { item: 'Feta cheese', qty: '50 g' }, { item: 'Parsley', qty: 'a handful' }, { item: 'Lemon', qty: '1' }, { item: 'Olive oil', qty: '1 tbsp' }],
+    instructions: ['Rinse and simmer quinoa for 15 minutes, then cool.', 'Combine with drained chickpeas, chopped cucumber, tomatoes and parsley.', 'Crumble feta on top and dress with lemon juice and olive oil.'],
+    nutrition: 'Chickpeas and quinoa together provide plant protein and fibre; feta adds calcium; olive oil supplies healthy fats.',
+    substitutions: [{ instead: 'Feta cheese', use: 'Olives', note: 'to make it dairy-free and vegan' }],
+    budgetTip: 'Dried chickpeas soaked overnight cost far less than canned.',
+  },
+  {
+    id: 'tunawrap', type: 'lunch', name: 'Tuna & Avocado Wrap', image: '/meals/tuna-avocado-wrap.png',
+    diet: 'pescatarian', allergens: ['fish', 'gluten'], budget: 'medium',
+    ingredients: [{ item: 'Canned tuna', qty: '1 can' }, { item: 'Whole-wheat tortilla', qty: '2' }, { item: 'Avocado', qty: '1' }, { item: 'Lettuce', qty: 'a few leaves' }, { item: 'Greek yoghurt', qty: '1 tbsp' }, { item: 'Lemon', qty: '½' }],
+    instructions: ['Mix tuna with yoghurt and a squeeze of lemon.', 'Layer lettuce, tuna and sliced avocado on the tortillas, then roll tightly.'],
+    nutrition: 'Tuna is a lean, high-protein food; avocado adds healthy fats and fibre; the whole-wheat wrap provides carbohydrate for energy.',
+    substitutions: [{ instead: 'Greek yoghurt', use: 'Mashed avocado', note: 'for a dairy-free version' }, { instead: 'Whole-wheat tortilla', use: 'Corn tortillas' }],
+    budgetTip: 'Canned tuna in water is one of the most affordable proteins available.',
+  },
+  {
+    id: 'tofu', type: 'breakfast', name: 'Tofu Scramble on Toast', image: null,
+    diet: 'vegan', allergens: ['gluten', 'soy'], budget: 'low',
+    ingredients: [{ item: 'Firm tofu', qty: '150 g' }, { item: 'Whole-grain bread', qty: '2 slices' }, { item: 'Spinach', qty: '40 g' }, { item: 'Cherry tomatoes', qty: '6' }, { item: 'Olive oil', qty: '1 tsp' }, { item: 'Turmeric', qty: 'a pinch' }],
+    instructions: ['Crumble tofu into a pan with olive oil and turmeric; cook for 5 minutes.', 'Add spinach and tomatoes until softened, then serve on toast.'],
+    nutrition: 'Soya protein supports muscle repair, bread provides carbohydrate, and the vegetables add iron and vitamins.',
+    substitutions: [{ instead: 'Whole-grain bread', use: 'Gluten-free bread' }, { instead: 'Tofu', use: 'Scrambled eggs', note: 'if you eat eggs' }],
+    budgetTip: 'Tofu is usually cheaper per gram of protein than meat.',
+  },
+  {
+    id: 'soba', type: 'lunch', name: 'Edamame Soba Noodle Salad', image: null,
+    diet: 'vegan', allergens: ['gluten', 'soy', 'sesame'], budget: 'medium',
+    ingredients: [{ item: 'Soba noodles', qty: '80 g dry' }, { item: 'Edamame beans', qty: '100 g' }, { item: 'Cucumber', qty: '½' }, { item: 'Carrot', qty: '1' }, { item: 'Soy sauce', qty: '1 tbsp' }, { item: 'Sesame oil', qty: '1 tsp' }, { item: 'Spring onion', qty: '1' }],
+    instructions: ['Cook noodles, then rinse under cold water.', 'Toss with edamame, sliced vegetables, soy sauce and sesame oil.'],
+    nutrition: 'Buckwheat noodles give carbohydrate, edamame adds complete plant protein, and raw vegetables contribute fibre and vitamins.',
+    substitutions: [{ instead: 'Soba noodles', use: 'Rice noodles', note: 'for gluten-free' }, { instead: 'Soy sauce', use: 'Tamari' }],
+    budgetTip: 'Frozen edamame is inexpensive and keeps for months.',
+  },
+  {
+    id: 'salmon', type: 'dinner', name: 'Salmon with Sweet Potato & Greens', image: '/meals/salmon-sweet-potato.png',
+    diet: 'pescatarian', allergens: ['fish'], budget: 'high',
+    ingredients: [{ item: 'Salmon fillet', qty: '150 g' }, { item: 'Sweet potato', qty: '1 medium' }, { item: 'Green beans', qty: '120 g' }, { item: 'Olive oil', qty: '1 tbsp' }, { item: 'Lemon', qty: '½' }, { item: 'Garlic', qty: '1 clove' }],
+    instructions: ['Roast sweet potato wedges at 200°C for 25 minutes.', 'Season salmon and roast for 10–12 minutes alongside the potatoes.', 'Sauté green beans with garlic for 4 minutes and serve with lemon.'],
+    nutrition: 'Salmon supplies protein and omega-3 fats, sweet potato offers carbohydrate and beta-carotene, and green beans add fibre and folate.',
+    substitutions: [{ instead: 'Salmon fillet', use: 'Chicken thigh or tofu', note: 'if you do not eat fish' }],
+    budgetTip: 'Frozen salmon fillets are usually much cheaper than fresh.',
+  },
+  {
+    id: 'stirfry', type: 'dinner', name: 'Beef & Vegetable Stir-Fry', image: '/meals/beef-noodle-stirfry.png',
+    diet: 'omnivore', allergens: ['soy', 'sesame', 'gluten'], budget: 'medium',
+    ingredients: [{ item: 'Beef strips', qty: '150 g' }, { item: 'Rice noodles', qty: '80 g dry' }, { item: 'Red bell pepper', qty: '1' }, { item: 'Broccoli', qty: '100 g' }, { item: 'Snap peas', qty: '80 g' }, { item: 'Soy sauce', qty: '2 tbsp' }, { item: 'Spring onion', qty: '2' }, { item: 'Sesame seeds', qty: '1 tsp' }],
+    instructions: ['Soak noodles according to packet instructions.', 'Stir-fry beef over high heat for 3 minutes, then set aside.', 'Stir-fry vegetables for 4 minutes, return beef with soy sauce, add noodles and toss. Top with spring onion and sesame seeds.'],
+    nutrition: 'Beef provides protein and iron, noodles supply carbohydrate for recovery, and the mixed vegetables add a wide range of vitamins.',
+    substitutions: [{ instead: 'Beef strips', use: 'Tofu or tempeh', note: 'for a plant-based version' }, { instead: 'Soy sauce', use: 'Tamari', note: 'for gluten-free' }],
+    budgetTip: 'Cheaper cuts like stir-fry strips work perfectly here.',
+  },
+  {
+    id: 'curry', type: 'dinner', name: 'Lentil & Vegetable Curry', image: '/meals/lentil-vegetable-curry.png',
+    diet: 'vegan', allergens: [], budget: 'low',
+    ingredients: [{ item: 'Red lentils', qty: '100 g dry' }, { item: 'Coconut milk', qty: '200 ml' }, { item: 'Carrot', qty: '2' }, { item: 'Spinach', qty: '80 g' }, { item: 'Chickpeas', qty: '½ can' }, { item: 'Curry paste', qty: '2 tbsp' }, { item: 'Rice', qty: '75 g dry' }, { item: 'Cilantro', qty: 'to serve' }],
+    instructions: ['Soften curry paste in a pot, add lentils, coconut milk, carrots and water; simmer for 20 minutes.', 'Stir in chickpeas and spinach until wilted.', 'Serve over rice with cilantro.'],
+    nutrition: 'Lentils and chickpeas provide plant protein and fibre, coconut milk adds richness, and carrots and spinach contribute vitamin A and iron.',
+    substitutions: [{ instead: 'Coconut milk', use: 'Tinned tomatoes', note: 'for a lighter sauce' }],
+    budgetTip: 'Lentils, rice and canned chickpeas make this one of the cheapest dinners available.',
+  },
+  {
+    id: 'bowl-fallback', type: 'any', name: 'Build-Your-Own Grain Bowl', image: null,
+    diet: 'vegan', allergens: [], budget: 'low',
+    ingredients: [{ item: 'Rice or quinoa', qty: '75 g dry' }, { item: 'Black beans', qty: '1 can' }, { item: 'Frozen mixed vegetables', qty: '150 g' }, { item: 'Olive oil', qty: '1 tbsp' }, { item: 'Lemon', qty: '½' }, { item: 'Herbs or spices', qty: 'to taste' }],
+    instructions: ['Cook the grain and warm the beans and vegetables.', 'Combine everything in a bowl, dress with olive oil and lemon, and season to taste.'],
+    nutrition: 'A flexible bowl with plant protein, carbohydrate and vegetables that you can adapt to whatever is in your kitchen.',
+    substitutions: [{ instead: 'Black beans', use: 'Any beans or lentils you tolerate' }, { instead: 'Rice or quinoa', use: 'Potatoes or pasta' }],
+    budgetTip: 'Store-cupboard staples make this very budget-friendly.',
+  },
+  {
+    id: 'yoghurt', type: 'snack', name: 'Greek Yoghurt with Fruit', image: null,
+    diet: 'vegetarian', allergens: ['dairy'], budget: 'low',
+    ingredients: [{ item: 'Greek yoghurt', qty: '150 g' }, { item: 'Seasonal fruit', qty: '1 piece' }],
+    instructions: ['Spoon yoghurt into a bowl and top with chopped fruit.'],
+    nutrition: 'High-protein yoghurt supports muscle repair between sessions; fruit adds carbohydrate and vitamins.',
+    substitutions: [{ instead: 'Greek yoghurt', use: 'Soy yoghurt' }], budgetTip: 'Large tubs cost less per serving than single pots.',
+  },
+  {
+    id: 'applepb', type: 'snack', name: 'Apple with Peanut Butter', image: null,
+    diet: 'vegetarian', allergens: ['peanut'], budget: 'low',
+    ingredients: [{ item: 'Apple', qty: '1' }, { item: 'Peanut butter', qty: '1 tbsp' }],
+    instructions: ['Slice the apple and serve with peanut butter for dipping.'],
+    nutrition: 'Fibre-rich fruit paired with a protein and healthy-fat spread for steady energy.',
+    substitutions: [{ instead: 'Peanut butter', use: 'Almond or sunflower seed butter' }], budgetTip: null,
+  },
+  {
+    id: 'hummus', type: 'snack', name: 'Hummus & Carrot Sticks', image: null,
+    diet: 'vegan', allergens: ['sesame'], budget: 'low',
+    ingredients: [{ item: 'Hummus', qty: '80 g' }, { item: 'Carrots', qty: '2' }],
+    instructions: ['Cut carrots into sticks and serve with hummus.'],
+    nutrition: 'Chickpea-based hummus offers plant protein and fibre; carrots add vitamin A and crunch.',
+    substitutions: [{ instead: 'Hummus', use: 'Guacamole', note: 'for a sesame-free option' }], budgetTip: null,
+  },
+  {
+    id: 'trailmix', type: 'snack', name: 'Trail Mix', image: null,
+    diet: 'vegan', allergens: ['tree nut', 'peanut'], budget: 'medium',
+    ingredients: [{ item: 'Mixed nuts', qty: '30 g' }, { item: 'Dried fruit', qty: '30 g' }, { item: 'Dark chocolate chips', qty: '1 tbsp' }],
+    instructions: ['Combine all ingredients in a small container.'],
+    nutrition: 'A portable mix of healthy fats, protein and carbohydrate, handy on busy training days.',
+    substitutions: [{ instead: 'Mixed nuts', use: 'Pumpkin and sunflower seeds', note: 'for a nut-free version' }], budgetTip: null,
+  },
+  {
+    id: 'eggs-snack', type: 'snack', name: 'Boiled Eggs & Crackers', image: null,
+    diet: 'vegetarian', allergens: ['egg', 'gluten'], budget: 'low',
+    ingredients: [{ item: 'Eggs', qty: '2' }, { item: 'Whole-grain crackers', qty: '6' }],
+    instructions: ['Boil eggs for 8 minutes, cool, peel and serve with crackers.'],
+    nutrition: 'Eggs provide complete protein and crackers add carbohydrate for a satisfying snack.',
+    substitutions: [{ instead: 'Whole-grain crackers', use: 'Rice cakes' }], budgetTip: null,
+  },
+]
